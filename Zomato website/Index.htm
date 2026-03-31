@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zomato - Food Delivery & Dining</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <header class="header">
+        <div class="header-content">
+            <div class="logo" aria-label="Zomato home">
+                <span class="zomato-logo">Zomato</span>
+            </div>
+
+            <div class="search-bar">
+                <i class="fas fa-search" aria-hidden="true"></i>
+                <input id="global-search" type="text" placeholder="Search for restaurants, cuisines or dishes" aria-label="Search restaurants, cuisines or dishes">
+            </div>
+
+            <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle menu" aria-expanded="false">
+                <i class="fas fa-bars"></i>
+            </button>
+
+            <nav class="nav-menu" id="nav-menu">
+                <button class="nav-icon-btn cart-icon" id="cart-button" type="button" aria-label="Open cart">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count">0</span>
+                </button>
+                <a href="#restaurants-section" class="nav-link">Explore</a>
+                <button class="nav-link auth-link" id="login-trigger" type="button">Login</button>
+                <button class="nav-link auth-link accent" id="signup-trigger" type="button">Sign Up</button>
+                <div class="user-pill hidden" id="user-pill">
+                    <i class="fas fa-user-circle"></i>
+                    <span id="user-name">Guest</span>
+                    <button type="button" id="logout-button">Logout</button>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="hero-content container">
+                <div class="hero-copy">
+                    <span class="hero-badge">Food delivery that actually feels instant</span>
+                    <h1>Discover the best food and drinks in your city</h1>
+                    <p>Search restaurants, filter by cuisine, save your cart, and place a complete demo order from a polished Zomato-style experience.</p>
+                </div>
+
+                <div class="hero-panel">
+                    <div class="search-container">
+                        <div class="location-search">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <input id="location-input" type="text" placeholder="Enter your location" aria-label="Location">
+                            <button id="location-toggle" type="button" class="ghost-icon-btn" aria-label="Show locations">
+                                <i class="fas fa-caret-down"></i>
+                            </button>
+                            <div class="suggestions hidden" id="location-suggestions"></div>
+                        </div>
+                        <div class="food-search">
+                            <i class="fas fa-search"></i>
+                            <input id="hero-search" type="text" placeholder="Search for restaurants, cuisines or dishes" aria-label="Food search">
+                        </div>
+                    </div>
+
+                    <div class="hero-stats">
+                        <div>
+                            <strong id="restaurant-count">0</strong>
+                            <span>Restaurants</span>
+                        </div>
+                        <div>
+                            <strong>30 min</strong>
+                            <span>Average delivery</span>
+                        </div>
+                        <div>
+                            <strong>4.6/5</strong>
+                            <span>Customer rating</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="quick-links">
+            <div class="container">
+                <button class="link-card" type="button" data-mode="all">
+                    <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=400" alt="Delivery">
+                    <h3>Delivery</h3>
+                    <p>Stay home and order to your doorstep.</p>
+                </button>
+                <button class="link-card" type="button" data-mode="dining">
+                    <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=400" alt="Dining out">
+                    <h3>Dining Out</h3>
+                    <p>Browse highly rated dine-in destinations.</p>
+                </button>
+                <button class="link-card" type="button" data-mode="nightlife">
+                    <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=400" alt="Nightlife">
+                    <h3>Nightlife</h3>
+                    <p>Find late-night spots with lively vibes.</p>
+                </button>
+            </div>
+        </section>
+
+        <section class="restaurants" id="restaurants-section">
+            <div class="container section-head">
+                <div>
+                    <h2>Popular restaurants in your area</h2>
+                    <p id="results-summary">Showing all available restaurants.</p>
+                </div>
+                <button class="clear-filter-btn hidden" id="clear-filters" type="button">Clear filters</button>
+            </div>
+            <div class="container">
+                <div class="restaurant-grid" id="restaurant-grid"></div>
+                <div class="empty-state hidden" id="restaurant-empty-state">
+                    <i class="fas fa-utensils"></i>
+                    <h3>No restaurants matched your search</h3>
+                    <p>Try another cuisine, dish, or restaurant name.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="cuisines" id="cuisines-section">
+            <div class="container">
+                <h2>Popular Cuisines</h2>
+                <div class="cuisine-grid" id="cuisine-grid"></div>
+            </div>
+        </section>
+
+        <section class="testimonials">
+            <div class="container">
+                <h2>What Our Customers Say</h2>
+                <div class="testimonial-carousel">
+                    <article class="testimonial active">
+                        <img src="https://images.unsplash.com/photo-1494790108755-2616b612b786?w=100" alt="Sarah Johnson">
+                        <p>"Best food delivery app experience in a demo site. Smooth, fast, and the cart actually works."</p>
+                        <h4>- Sarah Johnson</h4>
+                        <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                    </article>
+                    <article class="testimonial">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100" alt="Mike Chen">
+                        <p>"The cuisine filters and menu flow feel polished. It is easy to browse and place an order."</p>
+                        <h4>- Mike Chen</h4>
+                        <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9734;</div>
+                    </article>
+                    <article class="testimonial">
+                        <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100" alt="Priya Sharma">
+                        <p>"I love that my cart and login stay saved when I reload the page. That makes the demo feel complete."</p>
+                        <h4>- Priya Sharma</h4>
+                        <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                    </article>
+                </div>
+                <div class="carousel-nav">
+                    <button class="carousel-prev" type="button" aria-label="Previous testimonial"><i class="fas fa-chevron-left"></i></button>
+                    <button class="carousel-next" type="button" aria-label="Next testimonial"><i class="fas fa-chevron-right"></i></button>
+                </div>
+            </div>
+        </section>
+
+        <section class="location-map">
+            <div class="container">
+                <h2>Find us in major delivery hubs</h2>
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d62228.22939523059!2d77.5483790274065!3d12.971891459666569!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bae1670c9a7e6d9%3A0x28f8d4d4d0f8f4f5!2sBengaluru%2C%20Karnataka!5e0!3m2!1sen!2sin!4v1710000000000" width="100%" height="380" style="border:0; border-radius: 18px;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>About Zomato</h4>
+                    <a href="#">About Us</a>
+                    <a href="#">Culture</a>
+                    <a href="#">Careers</a>
+                    <a href="#">Press</a>
+                </div>
+                <div class="footer-section">
+                    <h4>For Restaurants</h4>
+                    <a href="#">Add Restaurant</a>
+                    <a href="#">Business App</a>
+                    <a href="#">Restaurant Widgets</a>
+                    <a href="#">Partner with Us</a>
+                </div>
+                <div class="footer-section">
+                    <h4>For You</h4>
+                    <a href="#">Privacy</a>
+                    <a href="#">Terms</a>
+                    <a href="#">Security</a>
+                    <a href="#">Sitemap</a>
+                </div>
+                <div class="footer-section">
+                    <h4>Social Links</h4>
+                    <div class="social-icons">
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Zomato Clone. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <div class="modal-overlay hidden" id="modal-overlay"></div>
+
+    <div class="app-modal hidden" id="auth-modal" role="dialog" aria-modal="true" aria-labelledby="auth-modal-title">
+        <div class="modal-header">
+            <h3 id="auth-modal-title">Welcome back</h3>
+            <button class="close-modal" type="button" data-close="auth-modal">&times;</button>
+        </div>
+        <div class="modal-body">
+            <div class="auth-tabs">
+                <button class="auth-tab active" type="button" data-auth-view="login">Login</button>
+                <button class="auth-tab" type="button" data-auth-view="signup">Sign Up</button>
+            </div>
+
+            <form id="login-form" class="auth-form active">
+                <label>
+                    <span>Email</span>
+                    <input type="email" name="email" placeholder="you@example.com" required>
+                </label>
+                <label>
+                    <span>Password</span>
+                    <input type="password" name="password" placeholder="Enter password" required minlength="6">
+                </label>
+                <button class="primary-btn" type="submit">Login</button>
+            </form>
+
+            <form id="signup-form" class="auth-form">
+                <label>
+                    <span>Full Name</span>
+                    <input type="text" name="name" placeholder="Your full name" required>
+                </label>
+                <label>
+                    <span>Email</span>
+                    <input type="email" name="email" placeholder="you@example.com" required>
+                </label>
+                <label>
+                    <span>Phone</span>
+                    <input type="tel" name="phone" placeholder="9876543210" pattern="[0-9]{10}" required>
+                </label>
+                <label>
+                    <span>Password</span>
+                    <input type="password" name="password" placeholder="Create password" required minlength="6">
+                </label>
+                <button class="primary-btn" type="submit">Create account</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="app-modal large hidden" id="restaurant-modal" role="dialog" aria-modal="true" aria-labelledby="restaurant-modal-title">
+        <div class="modal-header">
+            <div>
+                <h3 id="restaurant-modal-title">Restaurant Menu</h3>
+                <p id="restaurant-modal-subtitle"></p>
+            </div>
+            <button class="close-modal" type="button" data-close="restaurant-modal">&times;</button>
+        </div>
+        <div class="modal-body">
+            <div class="restaurant-modal-grid">
+                <div class="restaurant-modal-media">
+                    <img id="restaurant-modal-image" src="" alt="Restaurant preview">
+                </div>
+                <div>
+                    <div class="restaurant-meta-row">
+                        <span id="restaurant-modal-rating"></span>
+                        <span id="restaurant-modal-time"></span>
+                        <span id="restaurant-modal-offer"></span>
+                    </div>
+                    <div class="menu-grid" id="menu-grid"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="app-modal hidden" id="cart-modal" role="dialog" aria-modal="true" aria-labelledby="cart-modal-title">
+        <div class="modal-header">
+            <h3 id="cart-modal-title">Your Cart</h3>
+            <button class="close-modal" type="button" data-close="cart-modal">&times;</button>
+        </div>
+        <div class="modal-body">
+            <div id="cart-items"></div>
+            <div class="cart-empty-state hidden" id="cart-empty-state">
+                <i class="fas fa-shopping-basket"></i>
+                <p>Your cart is empty. Add a few dishes to get started.</p>
+            </div>
+            <div class="cart-summary">
+                <div class="summary-row">
+                    <span>Items</span>
+                    <span id="cart-items-count">0</span>
+                </div>
+                <div class="summary-row">
+                    <span>Subtotal</span>
+                    <span id="cart-subtotal">Rs. 0</span>
+                </div>
+                <div class="summary-row total">
+                    <span>Total</span>
+                    <span id="cart-total">Rs. 0</span>
+                </div>
+                <button class="primary-btn" id="checkout-button" type="button">Proceed to checkout</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="app-modal hidden" id="checkout-modal" role="dialog" aria-modal="true" aria-labelledby="checkout-modal-title">
+        <div class="modal-header">
+            <h3 id="checkout-modal-title">Checkout</h3>
+            <button class="close-modal" type="button" data-close="checkout-modal">&times;</button>
+        </div>
+        <div class="modal-body">
+            <form id="checkout-form" class="checkout-form">
+                <label>
+                    <span>Delivery address</span>
+                    <textarea name="address" rows="3" placeholder="House number, street, locality" required></textarea>
+                </label>
+                <label>
+                    <span>Phone number</span>
+                    <input type="tel" name="phone" placeholder="9876543210" pattern="[0-9]{10}" required>
+                </label>
+                <label>
+                    <span>Payment method</span>
+                    <select name="payment" required>
+                        <option value="">Select payment method</option>
+                        <option value="Cash on Delivery">Cash on Delivery</option>
+                        <option value="UPI">UPI</option>
+                        <option value="Card">Credit / Debit Card</option>
+                    </select>
+                </label>
+                <button class="primary-btn" type="submit">Place order</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="toast-stack" id="toast-stack" aria-live="polite" aria-atomic="true"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
